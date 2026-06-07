@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Galaxy - Learn JavaScript in Deep Space</title>
+    <!-- Google Fonts: Orbitron for Sci-Fi Headers, Press Start 2P for Retro Boss, Montserrat for readable text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Space Background with Canvas Starfield -->
+    <div id="space-bg">
+        <canvas id="starfield"></canvas>
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+    </div>
+
+    <!-- Cosmic Sound Control -->
+    <div class="sound-control" id="sound-control">
+        <button id="toggle-sound" title="Toggle Sound Systems">
+            <span class="icon">🔊</span> <span class="status">SOUND ON</span>
+        </button>
+        <button id="toggle-music" title="Toggle Cosmic Ambient Melody">
+            <span class="icon">🎵</span> <span class="status">MUSIC ON</span>
+        </button>
+    </div>
+
+    <!-- LANDING PAGE -->
+    <section id="landing-page" class="active-screen">
+        <div class="landing-content">
+            <div class="logo-container">
+                <div class="cosmic-ring"></div>
+                <h1 class="glitch-text" data-text="JS GALAXY">JS GALAXY</h1>
+            </div>
+            <p class="subtitle">Command your starship through the cosmos and master JavaScript. Defeat syntax errors, discover data worlds, and conquer the Final Boss.</p>
+            
+            <div class="ship-selector">
+                <h3>CHOOSE YOUR STARSHIP</h3>
+                <div class="ships-grid">
+                    <div class="ship-card active" data-ship="apollo">
+                        <div class="ship-icon">🚀</div>
+                        <h4>Apollo JS</h4>
+                        <p>Balanced speed & hull strength</p>
+                    </div>
+                    <div class="ship-card" data-ship="voyager">
+                        <div class="ship-icon">🛸</div>
+                        <h4>Voyager-ES6</h4>
+                        <p>High speed, advanced tech shield</p>
+                    </div>
+                    <div class="ship-card" data-ship="quantum">
+                        <div class="ship-icon">👾</div>
+                        <h4>Quantum Node</h4>
+                        <p>Heavy duty cruiser, radioactive power</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="start-journey-btn" class="glow-button">START JOURNEY <span class="arrow">➔</span></button>
+        </div>
+        <div class="version-tag">STATION INTERFACE v1.4.0 // NO BACKEND SECURE</div>
+    </section>
+
+    <!-- GALAXY MAP PAGE -->
+    <section id="galaxy-map" class="hidden-screen">
+        <!-- Top Navigation HUD -->
+        <header class="hud-header">
+            <div class="hud-left">
+                <div class="hud-item ship-status">
+                    <span class="hud-label">SHIP:</span>
+                    <span id="active-ship-name" class="hud-value color-cyan">Apollo JS</span>
+                </div>
+                <div class="hud-item level-system">
+                    <span class="hud-label">RANK:</span>
+                    <span id="player-rank" class="hud-value color-gold">Novice Cadet</span>
+                    <span id="player-level" class="hud-badge">LVL 1</span>
+                </div>
+            </div>
+            <div class="hud-center">
+                <h2>JS COSMOS CHART</h2>
+            </div>
+            <div class="hud-right">
+                <div class="hud-item xp-meter-container">
+                    <span class="hud-label">XP:</span>
+                    <span id="player-xp" class="hud-value">0</span>/1000
+                    <div class="xp-bar-outer">
+                        <div id="player-xp-fill" class="xp-bar-inner" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="hud-item star-count">
+                    <span class="hud-label">STARS:</span>
+                    <span id="player-stars" class="hud-value color-gold">⭐ 0</span>
+                </div>
+                <button id="reset-progress-btn" class="hud-btn" title="Reset all Galaxy progress">RESET COGNITION</button>
+            </div>
+        </header>
+
+        <div class="map-container">
+            <!-- Galaxy Map SVG / Connecting Orbits -->
+            <svg class="map-orbits" xmlns="http://www.w3.org/2000/svg">
+                <!-- Orbits for styling -->
+                <circle cx="50%" cy="50%" r="150" class="orbit-line" />
+                <circle cx="50%" cy="50%" r="280" class="orbit-line" />
+                <circle cx="50%" cy="50%" r="400" class="orbit-line" />
+                <!-- Connecting constellation paths -->
+                <path id="constellation-path" d="" fill="none" class="constellation-line" />
+            </svg>
+
+            <!-- Star Map Grid of Planets -->
+            <div class="planets-system">
+                <!-- Planet 1: Variable Planet -->
+                <div class="planet-node unlocked" id="planet-variables" data-planet="variables">
+                    <div class="planet-wrapper">
+                        <div class="planet-ring ring-cyan"></div>
+                        <div class="planet-body planet-vars">
+                            <div class="planet-surface"></div>
+                        </div>
+                        <div class="planet-label">
+                            <span class="planet-index">01</span>
+                            <span class="planet-name">SYNTAXIA-V</span>
+                            <span class="planet-topic">Variables</span>
+                        </div>
+                    </div>
+                    <div class="planet-status-badge">UNLOCKED</div>
+                </div>
+
+                <!-- Planet 2: Data Type Planet -->
+                <div class="planet-node locked" id="planet-datatypes" data-planet="datatypes">
+                    <div class="planet-wrapper">
+                        <div class="planet-ring ring-purple"></div>
+                        <div class="planet-body planet-types">
+                            <div class="planet-surface"></div>
+                        </div>
+                        <div class="planet-label">
+                            <span class="planet-index">02</span>
+                            <span class="planet-name">TYPOR-9</span>
+                            <span class="planet-topic">Data Types</span>
+                        </div>
+                    </div>
+                    <div class="planet-status-badge">LOCKED</div>
+                </div>
+
+                <!-- Planet 3: Operator Planet -->
+                <div class="planet-node locked" id="planet-operators" data-planet="operators">
+                    <div class="planet-wrapper">
+                        <div class="planet-ring ring-orange"></div>
+                        <div class="planet-body planet-ops">
+                            <div class="planet-surface"></div>
+                        </div>
+                        <div class="planet-label">
+                            <span class="planet-index">03</span>
+                            <span class="planet-name">OPERON</span>
+                            <span class="planet-topic">Operators</span>
+                        </div>
+                    </div>
+                    <div class="planet-status-badge">LOCKED</div>
+                </div>
+
+                <!-- Planet 4: Condition Planet -->
+                <div class="planet-node locked" id="planet-conditions" data-planet="conditions">
+                    <div class="planet-wrapper">
+                        <div class="planet-ring ring-blue"></div>
+                        <div class="planet-body planet-conds">
+                            <div class="planet-surface"></div>
+                        </div>
+                        <div class="planet-label">
+                            <span class="planet-index">04</span>
+                            <span class="planet-name">DECISIA</span>
+                            <span class="planet-topic">Conditions</span>
+                        </div>
+                    </div>
+                    <div class="planet-status-badge">LOCKED</div>
+                </div>
+
+                <!-- Planet 5: Loop Planet -->
+                <div class="planet-node locked" id="planet-loops" data-planet="loops">
+                    <div class="planet-wrapper">
+                        <div class="planet-ring ring-red"></div>
+                        <div class="planet-body planet-looping">
+                            <div class="planet-surface"></div>
+                        </div>
+                        <div class="planet-label">
+                            <span class="planet-index">05</span>
+                            <span class="planet-name">ITERON</span>
+                            <span class="planet-topic">Loops</span>
+                        </div>
+                    </div>
+                    <div class="planet-status-badge">LOCKED</div>
+                </div>
+
+                <!-- Planet 6: Final Boss Planet -->
+                <div class="planet-node locked" id="planet-boss" data-planet="boss">
+                    <div class="planet-wrapper">
+                        <div class="boss-vortex"></div>
+                        <div class="planet-body planet-boss-star">
+                            <div class="planet-surface"></div>
+                        </div>
+                        <div class="planet-label">
+                            <span class="planet-index">06</span>
+                            <span class="planet-name">SINGULARITY-JS</span>
+                            <span class="planet-topic">Final Boss Battle</span>
+                        </div>
+                    </div>
+                    <div class="planet-status-badge">BOSS RAID</div>
+                </div>
+            </div>
+
+            <!-- Side HUD: Planet Scanner Details -->
+            <aside class="side-scanner">
+                <div class="scanner-header">
+                    <span class="scanner-dot animate-pulse"></span>
+                    <h3>ASTRO-SCANNER HUD</h3>
+                </div>
+                <!-- <div id="scanner-empty-state" class="scanner-body">
+                    <p class="scrolling-text">SCANNING SECTOR JS-3000... SELECT A PLANET ON THE STAR CHART TO ESTABLISH AN ORBITAL TELEMETRY LINK...</p>
+                    <div class="static-wave"></div>
+                </div> -->
+                <div id="scanner-empty-state" class="scanner-body">
+
+    <h3>MISSION LOG</h3>
+
+<p>
+Explore planets, complete challenges,
+and master JavaScript concepts.
+</p>
+
+<br>
+
+<h3>JOURNEY STATUS</h3>
+
+<p>🌍 Planets Explored: 0 / 6</p>
+<p>⭐ Stars Collected: 0</p>
+<p>🏆 Challenges Completed: 0</p>
+
+<br>
+
+<h3>LEGEND</h3>
+
+<p>🟢 Available Planet</p>
+<p>🔵 Completed Planet</p>
+<p>🔴 Final Boss Planet</p>
+
+</div>
+                <div id="scanner-active-state" class="scanner-body hidden">
+                    <h3 id="scan-planet-name" class="color-cyan">PLANET NAME</h3>
+                    <div class="scan-meta">
+                        <div><strong>TOPIC:</strong> <span id="scan-planet-topic">Topic</span></div>
+                        <div><strong>HAZARD:</strong> <span id="scan-planet-hazard" class="color-orange">Medium</span></div>
+                        <div><strong>COMPLETED:</strong> <span id="scan-planet-status" class="color-green">0%</span></div>
+                    </div>
+                    <p id="scan-planet-desc">This is a description of the planet, full of rich lore and stellar history regarding programming parameters.</p>
+                    <div class="scan-subtasks">
+                        <div class="subtask-item" id="subtask-learn">
+                            <span class="checkbox">🚀</span> <span>Read Learning Logbook</span>
+                        </div>
+                        <div class="subtask-item" id="subtask-sandbox">
+                            <span class="checkbox">💻</span> <span>Compile Code Sandbox</span>
+                        </div>
+                        <div class="subtask-item" id="subtask-quiz">
+                            <span class="checkbox">🎯</span> <span>Defeat Sector Challenge</span>
+                        </div>
+                    </div>
+                    <button id="land-planet-btn" class="glow-button small-glow">LAND STARSHIP ➔</button>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- PLANET DETAILS / STATION MODAL -->
+    <div id="planet-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <!-- Modal Header -->
+            <header class="modal-header">
+                <div class="header-main">
+                    <div class="planet-mini-avatar" id="modal-planet-avatar"></div>
+                    <div>
+                        <h2 id="modal-planet-name">PLANET NAME</h2>
+                        <span class="sector-tag" id="modal-planet-sector">SECTOR 01 // ORBIT STABLE</span>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-badge">
+                        <span class="lbl">REWARD</span>
+                        <span class="val color-gold" id="modal-reward-stars">⭐ +5 Stars</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span class="lbl">BONUS</span>
+                        <span class="val color-green">+200 XP</span>
+                    </div>
+                    <button id="close-modal-btn" class="close-btn" title="Return to Space Chart">✕</button>
+                </div>
+            </header>
+
+            <!-- Modal Tab Navigation -->
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="learn">
+                    <span class="tab-icon">📖</span> 1. LANDING LOGBOOK
+                </button>
+                <button class="tab-btn" data-tab="sandbox">
+                    <span class="tab-icon">💻</span> 2. QUANTUM CONSOLE
+                </button>
+                <button class="tab-btn" data-tab="quiz">
+                    <span class="tab-icon">🎯</span> 3. COGNITIVE QUIZ
+                </button>
+            </div>
+
+            <!-- Modal Content Views -->
+            <div class="modal-body-content">
+                <!-- Tab 1: Learn Content -->
+                <div id="tab-learn" class="tab-panel active">
+                    <div class="learn-scroller">
+                        <div class="logbook-intro">
+                            <h3>LOG ENTRY: SYSTEM DIAGNOSTICS</h3>
+                            <p id="learn-intro-text">Stellar parameters require exact configuration. Learn the basic data constructs here.</p>
+                        </div>
+                        
+                        <div class="concept-cards" id="learn-concepts">
+                            <!-- Dynamic Concept Cards -->
+                        </div>
+
+                        <div class="pro-tip-box">
+                            <span class="sparkle">💡</span>
+                            <div>
+                                <h4>STARFLEET PROTOCOL</h4>
+                                <p id="learn-pro-tip">Always initialize variables correctly to prevent unhandled reactor core breaches.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Code Playground/Console -->
+                <div id="tab-sandbox" class="tab-panel">
+                    <div class="sandbox-grid">
+                        <div class="sandbox-editor-panel">
+                            <div class="panel-header">
+                                <span>🚀 ACTIVE CODE EDITOR</span>
+                                <button id="editor-reset-btn" class="panel-btn">RESET CORE</button>
+                            </div>
+                            <div class="editor-wrapper">
+                                <div class="line-numbers">
+                                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                                </div>
+                                <textarea id="js-code-editor" spellcheck="false" autocomplete="off" placeholder="// Write your stellar JavaScript code here..."></textarea>
+                            </div>
+                            <div class="playground-instructions">
+                                <strong>MISSION TASKS:</strong>
+                                <p id="sandbox-instructions-text">Use the terminal to print "JS Galaxy Rocks" using console.log() to check engine response.</p>
+                            </div>
+                            <button id="run-code-btn" class="glow-button run-btn">EXECUTE CONSOLIDATED SYNTAX ➔</button>
+                        </div>
+                        <div class="sandbox-terminal-panel">
+                            <div class="panel-header">
+                                <span>💻 STAGE OUTPUT CONSOLE</span>
+                                <button id="terminal-clear-btn" class="panel-btn">WIPE FEED</button>
+                            </div>
+                            <div id="terminal-screen" class="terminal-body">
+                                <div class="terminal-line system-msg">> Starfleet JS Terminal initialized...</div>
+                                <div class="terminal-line system-msg">> Input quantum script and activate reactor core...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Quiz/Challenge -->
+                <div id="tab-quiz" class="tab-panel">
+                    <div class="quiz-container">
+                        <div class="quiz-header">
+                            <span id="quiz-question-index">QUESTION 1 OF 3</span>
+                            <div class="quiz-progress-bar">
+                                <div id="quiz-progress-fill" class="quiz-progress-inner" style="width: 33%"></div>
+                            </div>
+                        </div>
+                        <h3 id="quiz-question-text" class="question-title">What is the correct syntax for declaring a constant variable in ES6?</h3>
+                        
+                        <div class="quiz-options-grid" id="quiz-options">
+                            <!-- Dynamic Quiz Options -->
+                            <div class="quiz-option" data-index="0">
+                                <span class="option-letter">A</span>
+                                <span class="option-text">let x = 10;</span>
+                            </div>
+                        </div>
+
+                        <div id="quiz-feedback" class="quiz-feedback-box hidden">
+                            <span class="feedback-icon">🚨</span>
+                            <span class="feedback-text">INCORRECT. Re-calibrating tachyon sensors. Try again.</span>
+                        </div>
+
+                        <div class="quiz-actions">
+                            <button id="quiz-next-btn" class="glow-button disabled" disabled>SUBMIT TELEMETRY</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <footer class="modal-footer">
+                <span class="footer-status-text" id="modal-footer-status">🚀 STATUS: ORBITING PLANET // SECURE CHANNEL</span>
+                <div class="footer-buttons">
+                    <button id="mark-read-btn" class="secondary-btn">LOG ENTRY AS READ</button>
+                    <button id="complete-planet-btn" class="glow-button disabled" disabled>SECURE SECTOR (UNLOCKED)</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- BOSS BATTLE ARENA -->
+    <section id="boss-arena" class="hidden-screen">
+        <header class="boss-hud">
+            <button id="flee-boss-btn" class="hud-btn flee-btn">⬅ ESCAPE SINGULARITY</button>
+            <div class="boss-hud-title">WARNING: DETECTING QUANTUM SINGULARITY</div>
+            <div class="boss-stars-hud">⭐ Stars Collected: <span id="boss-hud-stars">0</span></div>
+        </header>
+
+        <div class="boss-grid">
+            <!-- Left Panel: Boss Status & Visuals -->
+            <div class="boss-visual-card">
+                <div class="boss-title">SYNTAX ERROR VOID LORD</div>
+                <div class="boss-vessel">
+                    <div class="boss-glow"></div>
+                    <div class="boss-avatar">👾</div>
+                    <div class="boss-laser-container" id="boss-lasers"></div>
+                    <div class="player-laser-container" id="player-lasers"></div>
+                </div>
+                <div class="bar-container">
+                    <div class="bar-lbl">VOID SHIELD HP</div>
+                    <div class="bar-outer hp-boss-outer">
+                        <div id="boss-hp-fill" class="bar-inner hp-boss" style="width: 100%"></div>
+                    </div>
+                    <div class="bar-val" id="boss-hp-text">100 / 100 HP</div>
+                </div>
+            </div>
+
+            <!-- Center Panel: The Encounter and Choices -->
+            <div class="boss-battle-panel">
+                <div class="panel-header text-red">🚨 SYNTAX ANOMALY DETECTED</div>
+                
+                <div class="combat-log" id="combat-log">
+                    <div class="combat-line boss-msg">[VOID LORD] Decimating your code structure... Flee or face compile errors!</div>
+                    <div class="combat-line player-msg">[SYSTEM] Ship shields loaded. Code core at 100% integrity.</div>
+                </div>
+
+                <div class="combat-question-box">
+                    <h4>CODE BLOCK RE-SYNTHESIS:</h4>
+                    <p id="boss-question-desc">Fix the following bugged script to fire your antimatter logic beam:</p>
+                    <div class="combat-code-display">
+                        <pre><code id="boss-code-snippet">let x = 10;
+const y = 20;
+y = 15;
+console.log(x + y);</code></pre>
+                    </div>
+                    <p class="combat-task" id="boss-question-prompt">Choose the patch to fix this script from breaking runtime compiler:</p>
+                </div>
+
+                <!-- Answer options -->
+                <div class="combat-options-grid" id="boss-options">
+                    <!-- Loaded dynamically -->
+                </div>
+
+                <div class="combat-actions">
+                    <button id="boss-fire-btn" class="fire-btn disabled" disabled>FIRE LOGIC DESTRUCT-RAY</button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Player Status & Starship -->
+            <div class="player-visual-card">
+                <div class="player-title" id="boss-player-ship-name">APOLLO JS</div>
+                <div class="player-vessel">
+                    <div id="combat-player-ship-avatar" class="player-ship-avatar">🚀</div>
+                </div>
+                <div class="bar-container">
+                    <div class="bar-lbl">STARSHIP HULL INTEGRITY</div>
+                    <div class="bar-outer hp-player-outer">
+                        <div id="player-hp-fill" class="bar-inner hp-player" style="width: 100%"></div>
+                    </div>
+                    <div class="bar-val" id="player-hp-text">100 / 100 HP</div>
+                </div>
+                <div class="combat-stats">
+                    <div class="combat-stat">
+                        <span class="label">ENGINE:</span>
+                        <span class="val text-cyan">ACTIVE</span>
+                    </div>
+                    <div class="combat-stat">
+                        <span class="label">COGNITION:</span>
+                        <span id="player-shield-power" class="val text-green">100%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VICTORY OVERLAY SCREEN -->
+    <div id="victory-screen" class="victory-overlay hidden">
+        <div class="victory-content">
+            <h1 class="victory-title animate-pulse">COGNITIVE ASCENSION ACHIEVED</h1>
+            <div class="victory-medal">👑</div>
+            <p class="victory-desc">You have successfully debugged the Void Singularity and saved the JS Galaxy from syntax annihilation! Your logical patterns are flawless.</p>
+            <div class="victory-stats">
+                <div class="v-stat">
+                    <span class="v-lbl">STARSHIP</span>
+                    <span class="v-val color-cyan" id="v-ship">Apollo JS</span>
+                </div>
+                <div class="v-stat">
+                    <span class="v-lbl">LEVEL</span>
+                    <span class="v-val color-cyan" id="v-level">LVL 6</span>
+                </div>
+                <div class="v-stat">
+                    <span class="v-lbl">STARS EARNED</span>
+                    <span class="v-val color-gold" id="v-stars">⭐ 30</span>
+                </div>
+            </div>
+            <button id="victory-home-btn" class="glow-button">RETURN TO GALAXY MAP</button>
+        </div>
+    </div>
+
+    <!-- DEFEAT OVERLAY SCREEN -->
+    <div id="defeat-screen" class="defeat-overlay hidden">
+        <div class="defeat-content">
+            <h1 class="defeat-title text-red">REACTOR MELTDOWN</h1>
+            <div class="defeat-medal">💥</div>
+            <p class="defeat-desc">The Syntax Error Void Lord overloaded your ship's logic buffers! Re-calibrate your neural modules and try again.</p>
+            <button id="defeat-retry-btn" class="glow-button red-glow">RE-SPAWN AT SECTOR CORE</button>
+        </div>
+    </div>
+
+    <!-- Include Javascript Bundle -->
+    <script src="./script.js"></script>
+</body>
+</html>
